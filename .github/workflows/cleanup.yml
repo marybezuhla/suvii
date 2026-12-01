@@ -34,11 +34,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # No release yet: nothing is kept
-          TAG="$(gh api "repos/$REPO/releases/latest" --jq .tag_name 2>/dev/null || true)"
+          # No release yet (404): nothing is kept. gh prints the error body on stdout, so the || matters
+          TAG="$(gh api "repos/$REPO/releases/latest" --jq .tag_name 2>/dev/null)" || TAG=""
           KEEP=""
           [ -n "$TAG" ] && KEEP="$(gh api "repos/$REPO/commits/$TAG" --jq .sha)"
-          echo "Keeping the runs of ${TAG:-nothing} (${KEEP:-none})."
+          echo "Keeping the runs of ${TAG:-no release} (${KEEP:-none})."
           runs=0; deps=0
           # Runs: only finished ones; a build still going or waiting for approval (a release) is never touched
           gh api --paginate "repos/$REPO/actions/runs?per_page=100" --jq '.workflow_runs[] | "\(.id) \(.head_sha) \(.status)"' > runs.txt
