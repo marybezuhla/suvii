@@ -38,6 +38,8 @@
 
 Програму надано «як є», без жодних гарантій.
 
+Код написано за допомогою ШІ (Claude, Anthropic) під керівництвом і з тестуванням авторки. Як повідомити про вразливість: [SECURITY.md](SECURITY.md).
+
 ---
 
 ## English
@@ -60,3 +62,5 @@
 **Used by:** [Chynnist](https://github.com/marybezuhla/chynnist) — Ukrainian legislation offline for Android (in development).
 
 **License:** specification text under [CC BY-SA 4.0](LICENSE-SPEC); code of the tools and libraries under [GPL-3.0-or-later](LICENSE). Provided "as is", without any warranty.
+
+The code was written with AI (Claude, Anthropic), directed and tested by the author. How to report a vulnerability: [SECURITY.md](SECURITY.md).
